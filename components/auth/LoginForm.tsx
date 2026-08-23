@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label"
 import { login, type LoginPayload, type LoginResult } from "@/lib/api/auth"
 import { ApiError } from "@/lib/api/client"
 import { getToken, setToken } from "@/lib/auth/token"
+import { cn } from "@/lib/utils"
 import { loginSchema, type LoginFormValues } from "@/lib/validation/auth"
 
 export function LoginForm() {
@@ -110,7 +111,7 @@ export function LoginForm() {
       </div>
 
       <Button type="submit" disabled={mutation.isPending} className="mt-2">
-        {mutation.isPending && <Loader2 className="animate-spin" />}
+        <Loader2 className={cn("animate-spin", !mutation.isPending && "hidden")} />
         로그인
       </Button>
 

@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label"
 import { signup, type SignupPayload } from "@/lib/api/auth"
 import { ApiError } from "@/lib/api/client"
 import { getToken } from "@/lib/auth/token"
+import { cn } from "@/lib/utils"
 import { signupSchema, type SignupFormValues } from "@/lib/validation/auth"
 import type { UserResponse } from "@/types/user"
 
@@ -136,7 +137,7 @@ export function SignupForm() {
       </div>
 
       <Button type="submit" disabled={mutation.isPending} className="mt-2">
-        {mutation.isPending && <Loader2 className="animate-spin" />}
+        <Loader2 className={cn("animate-spin", !mutation.isPending && "hidden")} />
         회원가입
       </Button>
 
