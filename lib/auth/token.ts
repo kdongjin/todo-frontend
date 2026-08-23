@@ -14,3 +14,16 @@ export function removeToken(): void {
   if (typeof window === "undefined") return
   localStorage.removeItem(TOKEN_KEY)
 }
+
+export function isTokenValid(token: string): boolean {
+  const parts = token.split(".")
+  if (parts.length !== 3) return false
+
+  try {
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")))
+    if (typeof payload.exp === "number" && payload.exp <= Date.now() / 1000) return false
+    return true
+  } catch {
+    return false
+  }
+}

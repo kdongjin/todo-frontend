@@ -1,11 +1,14 @@
 import { test, expect } from "@playwright/test"
 
+const FAKE_JWT =
+  "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJleHAiOjk5OTk5OTk5OTksInN1YiI6InRlc3QifQ.sig"
+
 test("토큰 프래그먼트로 콜백 접속 시 저장 후 목록으로 이동", async ({ page }) => {
-  await page.goto("/oauth2/callback#token=test-token")
+  await page.goto(`/oauth2/callback#token=${FAKE_JWT}`)
   await page.waitForURL("**/todos")
 
   const token = await page.evaluate(() => localStorage.getItem("todo_access_token"))
-  expect(token).toBe("test-token")
+  expect(token).toBe(FAKE_JWT)
 
   const hash = await page.evaluate(() => location.hash)
   expect(hash).toBe("")
