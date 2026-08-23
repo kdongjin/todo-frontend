@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 
+import { Header } from "@/components/common/Header"
 import { getToken, isTokenValid, removeToken } from "@/lib/auth/token"
 
 function LoadingGate() {
@@ -33,5 +34,10 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     return <LoadingGate />
   }
 
-  return <>{children}</>
+  return (
+    <>
+      <Header />
+      <main>{children}</main>
+    </>
+  )
 }
