@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { Plus } from "lucide-react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { Button } from "@/components/ui/button"
 import { Pagination } from "@/components/common/Pagination"
@@ -20,6 +21,7 @@ export function TodosView() {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const reduced = useReducedMotion()
 
   const page = Number(searchParams.get("page") ?? "0") || 0
   const status: TodoStatus | "ALL" = isTodoStatus(searchParams.get("status"))
@@ -99,7 +101,17 @@ export function TodosView() {
         onKeywordChange={(next) => updateParams({ keyword: next })}
       />
 
-      <TodoList query={query} />
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={page}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: reduced ? 0 : 0.12 }}
+        >
+          <TodoList query={query} />
+        </motion.div>
+      </AnimatePresence>
 
       <Pagination
         page={page}

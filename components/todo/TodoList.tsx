@@ -1,6 +1,7 @@
 import type { UseQueryResult } from "@tanstack/react-query"
 import Link from "next/link"
 import { Loader2, ListTodo } from "lucide-react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { Button } from "@/components/ui/button"
 import { ApiError } from "@/lib/api/client"
@@ -13,6 +14,8 @@ export type TodoListProps = {
 }
 
 export function TodoList({ query }: TodoListProps) {
+  const reduced = useReducedMotion()
+
   if (query.isLoading) {
     return (
       <div className="flex flex-col items-center gap-2 py-16 text-muted-foreground">
@@ -48,9 +51,20 @@ export function TodoList({ query }: TodoListProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      {content.map((todo) => (
-        <TodoItem key={todo.id} todo={todo} />
-      ))}
+      <AnimatePresence initial={false}>
+        {content.map((todo) => (
+          <motion.div
+            key={todo.id}
+            layout
+            initial={{ opacity: 0, y: reduced ? 0 : 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduced ? 0 : 0.15 }}
+          >
+            <TodoItem todo={todo} />
+          </motion.div>
+        ))}
+      </AnimatePresence>
     </div>
   )
 }
