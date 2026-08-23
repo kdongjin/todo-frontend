@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { Plus } from "lucide-react"
@@ -25,6 +26,18 @@ export function TodosView() {
     ? (searchParams.get("status") as TodoStatus)
     : "ALL"
   const keyword = searchParams.get("keyword") ?? ""
+
+  const notice = searchParams.get("notice")
+  const [showNotFoundNotice, setShowNotFoundNotice] = useState(notice === "todo-not-found")
+
+  useEffect(() => {
+    if (!notice) return
+    const params = new URLSearchParams(searchParams)
+    params.delete("notice")
+    const qs = params.toString()
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- notice가 사라진 뒤 재실행되지 않도록 최초 마운트 시 1회만 URL을 정리한다.
+  }, [])
 
   const query = useTodos({ page, status, keyword })
 
@@ -54,6 +67,22 @@ export function TodosView() {
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-6">
+      {showNotFoundNotice && (
+        <div
+          role="alert"
+          className="rounded-lg border border-border bg-muted px-3 py-2 text-sm text-muted-foreground"
+        >
+          요청하신 Todo를 찾을 수 없습니다.
+          <button
+            type="button"
+            onClick={() => setShowNotFoundNotice(false)}
+            className="ml-2 underline underline-offset-4 hover:text-foreground"
+          >
+            닫기
+          </button>
+        </div>
+      )}
+
       <div className="flex items-center justify-between">
         <h1 className="text-lg font-semibold">Todo 목록</h1>
         <Button asChild size="sm">
