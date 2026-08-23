@@ -1,5 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
 import { LoginForm } from "@/components/auth/LoginForm"
+import { SocialLoginButtons } from "@/components/auth/SocialLoginButtons"
 
 export default function LoginPage() {
   return (
@@ -10,6 +12,8 @@ export default function LoginPage() {
       </CardHeader>
       <CardContent>
         <LoginForm />
+        <Separator className="my-4" />
+        <SocialLoginButtons />
       </CardContent>
     </Card>
   )

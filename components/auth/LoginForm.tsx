@@ -31,6 +31,16 @@ export function LoginForm() {
     if (getToken()) router.replace("/todos")
   }, [router])
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get("error") === "social") {
+      // 쿼리스트링은 서버 렌더 시점에 알 수 없는 브라우저 전용 값이라 effect에서 동기화한다.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setFormError("소셜 로그인에 실패했습니다. 다시 시도해 주세요.")
+      history.replaceState(null, "", "/login")
+    }
+  }, [])
+
   const mutation = useMutation<LoginResult, unknown, LoginPayload>({
     mutationFn: login,
     onSuccess: (res) => {
