@@ -53,6 +53,13 @@ export default function TodoDetailPage() {
     },
   })
 
+  const deleteError =
+    deleteMutation.error instanceof ApiError
+      ? deleteMutation.error.message
+      : deleteMutation.isError
+        ? "삭제에 실패했습니다."
+        : null
+
   if (isPending) return <LoadingState />
 
   if (isNotFound) return null
@@ -85,6 +92,11 @@ export default function TodoDetailPage() {
                 이 Todo를 삭제하시겠습니까? 삭제한 항목은 목록에서 더 이상 표시되지 않습니다.
               </DialogDescription>
             </DialogHeader>
+            {deleteError && (
+              <p role="alert" className="text-sm text-destructive">
+                {deleteError}
+              </p>
+            )}
             <DialogFooter>
               <Button
                 type="button"

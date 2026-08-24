@@ -28,8 +28,9 @@ test("가입부터 로그아웃까지 전체 플로우", async ({ page }) => {
   await expect(page.getByText(title, { exact: true })).toBeVisible()
 
   await page.getByText(title, { exact: true }).click()
+  await page.waitForURL(/\/todos\/\d+$/)
   const newTitle = `${title} (수정)`
-  await page.getByLabel("제목").fill(newTitle)
+  await page.getByLabel("제목", { exact: true }).fill(newTitle)
   await page.getByRole("button", { name: "저장" }).click()
   await page.waitForURL("**/todos")
   await expect(page.getByText(newTitle, { exact: true })).toBeVisible()
