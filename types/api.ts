@@ -11,6 +11,10 @@ export type ErrorCode =
   | "AUTH_007"
   | "TODO_001"
   | "TODO_002"
+  | "FILE_001"
+  | "FILE_002"
+  | "FILE_003"
+  | "FILE_004"
 
 export type ApiResponse<T> = {
   success: boolean

@@ -17,8 +17,10 @@ export class ApiError extends Error {
 
 export async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getToken()
+  const isFormData = options.body instanceof FormData
   const headers: HeadersInit = {
-    "Content-Type": "application/json",
+    // FormData는 브라우저가 boundary를 포함해 Content-Type을 자동 설정하므로 직접 지정하지 않는다.
+    ...(isFormData ? {} : { "Content-Type": "application/json" }),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...options.headers,
   }
